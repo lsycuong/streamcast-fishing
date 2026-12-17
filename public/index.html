@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Câu Cá Online - TikTok Live Overlay</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stage-wrapper">
+    <div class="phone-frame" id="phoneFrame">
+      <!-- Canvas toàn màn hình 9:16 -->
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- HUD Trên cùng -->
+      <header class="top-hud">
+        <!-- Thanh Cơn Mưa Cá (Frenzy) -->
+        <div class="frenzy-bar-wrap" id="frenzyWrap">
+          <div class="frenzy-label">
+            <span id="frenzyTitle">❤️ Thả tim gọi Cơn Mưa Cá</span>
+            <span id="frenzyCounter">0 / 100</span>
+          </div>
+          <div class="frenzy-track">
+            <div class="frenzy-fill" id="frenzyFill"></div>
+          </div>
+        </div>
+
+        <!-- Hàng 2 cột: Top Ngư Dân + Bảng Quà Tặng -->
+        <div class="hud-cards-row">
+          <section class="leaderboard-card">
+            <div class="lb-header">
+              <span>🏆 TOP VÁN <b id="roundNumEl">#1</b></span>
+              <span class="lb-timer" id="roundTimerEl">05:00</span>
+            </div>
+            <ul class="lb-list" id="leaderboardList">
+              <li class="lb-empty">Gõ <b>!cau</b> để mở hàng!</li>
+            </ul>
+          </section>
+
+          <section class="gift-menu-card">
+            <div class="lb-header">
+              <span>🎁 BẢNG QUÀ TẶNG</span>
+              <span class="lb-sub">Triệu hồi</span>
+            </div>
+            <ul class="gift-menu-list">
+              <li><span>🌹 Hoa Hồng / 🍦 Kem</span><b>Mồi Vàng</b></li>
+              <li><span>🧋 Trà Sữa / 🍩 Donut</span><b>Câu Đôi x2</b></li>
+              <li><span>🕶️ Kính / 🌸 Nước Hoa</span><b>Cá Mập</b></li>
+              <li><span>🎆 Pháo Hoa / 🎤 Mic</span><b>Mồi Thần</b></li>
+              <li><span>🐶 Corgi / 🦢 Thiên Nga</span><b>Bão x2</b></li>
+              <li><span>🚀 Tên Lửa / 💎 Nhẫn</span><b>Kho Báu x2</b></li>
+              <li><span>🐳 Cá Voi / 🦁 Sư Tử</span><b>Mưa Cá x3</b></li>
+            </ul>
+          </section>
+        </div>
+      </header>
+
+      <!-- Thông báo tặng quà -->
+      <div class="gift-toast" id="giftToast" hidden>
+        <span class="gift-toast-icon" id="giftToastIcon">🎁</span>
+        <div class="gift-toast-body">
+          <div class="gift-toast-title" id="giftToastTitle">Minh Anh tặng Donut x1</div>
+          <div class="gift-toast-sub" id="giftToastSub">⚡ Kích hoạt: Câu Đôi Mồi Vàng x2</div>
+        </div>
+      </div>
+
+      <!-- Banner Vinh Danh Cá Khủng / Quà Tặng -->
+      <div class="epic-banner" id="epicBanner" hidden>
+        <div class="epic-badge" id="epicBadge">⚡ SIÊU PHẨM ĐẠI DƯƠNG ⚡</div>
+        <div class="epic-title" id="epicTitle">Ngư Dân vừa kéo được Cá Voi!</div>
+        <div class="epic-sub" id="epicSub">+950 điểm • 320.5 kg</div>
+      </div>
+
+      <!-- HUD Dưới cùng -->
+      <footer class="bottom-hud">
+        <div class="bottom-pills">
+          <div class="dock-pill" id="dockPill">
+            🎣 Trên cầu: <strong id="dockCount">0 / 16</strong>
+          </div>
+          <div class="queue-pill" id="queuePill" hidden>
+            ⏳ Hàng đợi: <strong id="queueCount">0</strong>
+          </div>
+          <button id="btnFullscreen" class="fs-icon-btn" title="Bật/Tắt Toàn Màn Hình">⛶</button>
+        </div>
+
+        <div class="guide-banner">
+          <span>💬 Gõ <b>cau</b> hoặc <b>1</b> để câu</span>
+          <span>•</span>
+          <span>❤️ Tim: Mưa Cá</span>
+          <span>•</span>
+          <span>🌹 Quà: Cá Thần</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    window.__HAS_SOCKET_IO__ = false;
+  </script>
+  <script src="/socket.io/socket.io.js" onload="window.__HAS_SOCKET_IO__ = true;" onerror="window.__HAS_SOCKET_IO__ = false;"></script>
+  <script src="game.js"></script>
+</body>
+</html>

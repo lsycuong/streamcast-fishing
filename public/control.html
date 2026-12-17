@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng Điều Khiển - Câu Cá TikTok Live</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0b1120;
+      color: #e2e8f0;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+    }
+    @media (max-width: 860px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      max-width: 1080px;
+      margin: 0 auto 18px;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    h2 {
+      font-size: 15px;
+      color: #38bdf8;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    input[type="text"] {
+      flex: 1;
+      min-width: 180px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid #374151;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 14px;
+      outline: none;
+    }
+    input[type="text"]:focus {
+      border-color: #38bdf8;
+    }
+    button {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: none;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      color: #fff;
+      background: #2563eb;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    button:hover { opacity: 0.92; }
+    button:active { transform: scale(0.98); }
+    .btn-green { background: #16a34a; }
+    .btn-red { background: #dc2626; }
+    .btn-amber { background: #d97706; }
+    .btn-purple { background: #9333ea; }
+    .btn-slate { background: #334155; }
+    .status-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-right: 6px;
+      background: #334155;
+    }
+    .badge.connected { background: #16a34a; }
+    .badge.connecting { background: #d97706; }
+    .badge.error { background: #dc2626; }
+    .url-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #0f172a;
+      border: 1px dashed #38bdf8;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .url-box code {
+      color: #7dd3fc;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .log-list {
+      height: 260px;
+      overflow-y: auto;
+      background: #0a0f1c;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .log-item { color: #cbd5e1; }
+    .log-item.gift { color: #fde047; font-weight: 700; }
+    .log-item.social { color: #4ade80; }
+    .log-item.error { color: #fca5a5; }
+    .log-item.system { color: #7dd3fc; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid #1f2937;
+    }
+    th { color: #94a3b8; font-size: 12px; }
+    .hint {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 8px;
+    }
+    .stack { display: flex; flex-direction: column; gap: 20px; }
+    a.link-btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #0284c7;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <h1>
+    <span>🎣 Bảng Điều Khiển Streamer — Câu Cá Online</span>
+    <a class="link-btn" href="/" target="_blank">Mở Màn Hình Game (9:16) ↗</a>
+  </h1>
+
+  <div class="container">
+    <div class="stack">
+      <!-- Kết nối TikTok -->
+      <section class="card">
+        <h2>1. Kết nối phòng Live TikTok</h2>
+        <div class="row">
+          <input id="usernameInput" type="text" placeholder="Nhập username TikTok (ví dụ: vietcod..com)" />
+          <button id="btnConnect" class="btn-green">Kết nối</button>
+          <button id="btnDisconnect" class="btn-red">Ngắt</button>
+        </div>
+        <div class="row">
+          <input id="eulerKeyInput" type="text" placeholder="EulerStream API Key (lấy miễn phí tại eulerstream.com nếu báo lỗi Business plan)" />
+        </div>
+
+        <div class="status-box" id="statusBox">
+          <span class="badge" id="statusBadge">IDLE</span>
+          <span id="statusMsg">Chưa kết nối</span>
+          <div id="viewerInfo" class="hint" style="margin-top: 4px;"></div>
+        </div>
+
+        <div class="hint">
+          ⚠️ Lưu ý: Tài khoản TikTok phải <b>đang bật LIVE thật</b> thì mới kết nối được. Trước khi lên sóng, hãy dùng mục Test giả lập bên dưới.
+        </div>
+
+        <div class="url-box">
+          <span>Link gắn vào <b>OBS / TikTok LIVE Studio</b>: <code id="overlayUrl">http://localhost:3000/</code></span>
+          <button id="btnCopyUrl" class="btn-slate">Copy</button>
+        </div>
+
+        <div class="url-box" style="margin-top: 10px; align-items: center; justify-content: flex-start; gap: 14px; border-color: #22c55e;">
+          <img id="lanQrImg" src="" alt="QR Mở Game" style="width: 96px; height: 96px; border-radius: 8px; background: #fff; padding: 3px; flex-shrink: 0;" />
+          <div style="min-width: 0; flex: 1;">
+            <div style="font-weight: 800; color: #4ade80; font-size: 13px;">📱 Quét QR mở game trên Điện Thoại (chung WiFi)</div>
+            <div class="hint" style="margin-top: 2px; margin-bottom: 6px;">Dùng khi bạn phát LIVE bằng điện thoại và muốn chiếu màn hình game lên điện thoại.</div>
+            <select id="lanUrlSelect" style="width: 100%; padding: 6px 8px; border-radius: 7px; border: 1px solid #374151; background: #111827; color: #7dd3fc; font-size: 12.5px; font-weight: 700;"></select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Test Giả Lập -->
+      <section class="card">
+        <h2>2. Test Giả Lập (Không cần bật Live thật)</h2>
+        <div class="row">
+          <input id="simNameInput" type="text" placeholder="Tên người xem giả lập (để trống = ngẫu nhiên)" />
+          <button id="btnSimCast">💬 Test cau</button>
+          <button id="btnSimFollow" class="btn-green">➕ Follow (Mồi Vàng)</button>
+        </div>
+        <div class="row">
+          <button data-sim="gift_rose" class="btn-amber">🌹 Hoa Hồng (1 xu)</button>
+          <button data-sim="gift_icecream" class="btn-amber">🍦 Que Kem (1 xu)</button>
+          <button data-sim="gift_donut" class="btn-green">🍩 Donut (5 xu • x2 Cần)</button>
+        </div>
+        <div class="row">
+          <button data-sim="gift_sunglasses" class="btn-purple">🕶️ Kính Râm (10 xu)</button>
+          <button data-sim="gift_fireworks" class="btn-purple">🎆 Pháo Hoa (30 xu)</button>
+          <button data-sim="gift_corgi" class="btn-red">🐶 Corgi (99 xu • Mưa Cá)</button>
+          <button data-sim="gift_whale" class="btn-red">🐳 Cá Voi (250 xu • x3 Thần)</button>
+        </div>
+        <div class="row">
+          <button id="btnSimLike25" class="btn-slate">❤️ +25 Tim</button>
+          <button id="btnSimLike100" class="btn-amber">⚡ +100 Tim (Mưa Cá)</button>
+          <button id="btnAutoDemo" class="btn-slate">🤖 Auto Giả Lập: TẮT</button>
+        </div>
+
+        <hr style="border:none; border-top:1px solid #1f2937; margin:12px 0;" />
+        <div class="row" style="align-items: center;">
+          <button id="btnToggleTts" class="btn-green">🗣️ Giọng Đọc AI: BẬT</button>
+          <select id="ttsVoiceSelect" style="padding:9px 10px; border-radius:9px; border:1px solid #374151; background:#0f172a; color:#f8fafc; font-size:13px;">
+            <option value="vi-VN-HoaiMyNeural">Nữ (Hoài My - Dễ thương)</option>
+            <option value="vi-VN-NamMinhNeural">Nam (Nam Minh - Trầm ấm)</option>
+          </select>
+          <button id="btnTestTts" class="btn-slate">🔊 Nghe thử giọng</button>
+        </div>
+      </section>
+
+      <!-- Nhật ký sự kiện -->
+      <section class="card">
+        <h2>3. Nhật ký sự kiện Realtime</h2>
+        <div class="log-list" id="logList"></div>
+      </section>
+    </div>
+
+    <!-- Bảng Xếp Hạng -->
+    <section class="card">
+      <div class="row" style="justify-content: space-between; align-items: center;">
+        <h2 style="margin-bottom: 0;">🏆 Top 10 Ngư Dân (<span id="ctrlRoundInfo">Ván #1 • 05:00</span>)</h2>
+        <button id="btnResetLb" class="btn-red" style="padding: 6px 10px; font-size: 12px;">Reset Ngay</button>
+      </div>
+      <div class="row" style="align-items: center; margin-bottom: 12px;">
+        <select id="roundDurationSelect" style="padding:7px 10px; border-radius:8px; border:1px solid #374151; background:#0f172a; color:#f8fafc; font-size:12.5px;">
+          <option value="300" selected>Reset mỗi 5 phút (Mặc định)</option>
+          <option value="600">Reset mỗi 10 phút</option>
+          <option value="900">Reset mỗi 15 phút</option>
+        </select>
+        <button id="btnFinishRound" class="btn-amber" style="padding: 7px 11px; font-size: 12px;">🏁 Chốt ván & Sang ván mới</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Người chơi</th>
+            <th>Số cá</th>
+            <th>Kỷ lục</th>
+            <th>Điểm</th>
+          </tr>
+        </thead>
+        <tbody id="lbBody">
+          <tr><td colspan="5" style="text-align:center; color:#64748b;">Chưa có dữ liệu</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="control.js"></script>
+</body>
+</html>

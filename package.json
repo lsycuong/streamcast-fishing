@@ -1,0 +1,17 @@
+{
+  "name": "tiktok-live-cau-ca",
+  "version": "1.0.0",
+  "description": "Game Cau Ca Online tuong tac TikTok Live cho OBS Studio / TikTok LIVE Studio",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "msedge-tts": "^2.1.1",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1",
+    "tiktok-live-connector": "^2.5.0"
+  }
+}
