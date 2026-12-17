@@ -1,11 +1,14 @@
 {
-  "name": "tiktok-live-cau-ca",
+  "name": "streamcast-fishing",
   "version": "1.0.0",
-  "description": "Game Cau Ca Online tuong tac TikTok Live cho OBS Studio / TikTok LIVE Studio",
+  "description": "Real-time 9:16 livestream interactive fishing game for OBS Studio and TikTok LIVE Studio overlays",
   "type": "module",
   "main": "server.js",
+  "license": "MIT",
+  "author": "Le Sy Cuong",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "check": "node --check server.js"
   },
   "dependencies": {
     "express": "^4.21.2",
