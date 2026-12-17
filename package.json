@@ -1,20 +1,20 @@
 {
-  "name": "streamcast-fishing",
-  "version": "1.0.0",
-  "description": "Real-time 9:16 livestream interactive fishing game for OBS Studio and TikTok LIVE Studio overlays",
-  "type": "module",
-  "main": "server.js",
-  "license": "MIT",
-  "author": "Le Sy Cuong",
-  "scripts": {
-    "start": "node server.js",
-    "check": "node --check server.js"
-  },
-  "dependencies": {
-    "express": "^4.21.2",
-    "msedge-tts": "^2.1.1",
-    "qrcode": "^1.5.4",
-    "socket.io": "^4.8.1",
-    "tiktok-live-connector": "^2.5.0"
-  }
+    "name":  "streamcast-fishing",
+    "version":  "1.0.0",
+    "description":  "Real-time 9:16 livestream interactive fishing game for OBS Studio and TikTok LIVE Studio overlays",
+    "type":  "module",
+    "main":  "server.js",
+    "license":  "SEE LICENSE IN LICENSE",
+    "author":  "Le Sy Cuong",
+    "scripts":  {
+                    "start":  "node server.js",
+                    "check":  "node --check server.js"
+                },
+    "dependencies":  {
+                         "express":  "^4.21.2",
+                         "msedge-tts":  "^2.1.1",
+                         "qrcode":  "^1.5.4",
+                         "socket.io":  "^4.8.1",
+                         "tiktok-live-connector":  "^2.5.0"
+                     }
 }
